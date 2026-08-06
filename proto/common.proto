@@ -347,6 +347,19 @@ enum MsgType {
     RefreshExternalCollection = 2300;
     GetRefreshExternalCollectionProgress = 2301;
     ListRefreshExternalCollectionJobs = 2302;
+
+    /* Row-Level Security */
+    CreateRowPolicy = 2400;
+    DropRowPolicy = 2401;
+    ListRowPolicies = 2402;
+    UpdateRowPolicy = 2403;
+    SetRLSPrincipalTags = 2404;
+    GetRLSPrincipalTags = 2405;
+    ListRLSPrincipals = 2406;
+    DeleteRLSPrincipalTags = 2407;
+
+    /* Async Snapshot Export */
+    GetExportSnapshotState = 2111;
 }
 
 message MsgBase {
@@ -509,6 +522,10 @@ enum ObjectPrivilege {
     PrivilegeUnpinSnapshotData = 88;
     PrivilegeRestoreExternalSnapshot = 89;
     PrivilegeExportSnapshot = 90;
+    PrivilegeSkipRLS = 91;
+    PrivilegeViewRLS = 92;
+    PrivilegeManageRLS = 93;
+    PrivilegeImportBinlog = 94;
 }
 
 message PrivilegeExt {
@@ -717,4 +734,10 @@ message SearchAggregationSpec {
     TopHitsSpec top_hits = 5;                          // nil = pure aggregation level
     SearchAggregationSpec sub_aggregation = 6;         // recursive nesting
     int64 search_size = 7;                             // candidate buckets searched at this level; 0 means size
+}
+
+// IDRange is a half-open range of int64 ids [begin, end).
+message IDRange {
+  int64 begin = 1;
+  int64 end = 2;
 }

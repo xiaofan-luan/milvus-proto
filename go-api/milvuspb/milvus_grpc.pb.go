@@ -142,6 +142,11 @@ const (
 	MilvusService_CreateRowPolicy_FullMethodName                      = "/milvus.proto.milvus.MilvusService/CreateRowPolicy"
 	MilvusService_DropRowPolicy_FullMethodName                        = "/milvus.proto.milvus.MilvusService/DropRowPolicy"
 	MilvusService_ListRowPolicies_FullMethodName                      = "/milvus.proto.milvus.MilvusService/ListRowPolicies"
+	MilvusService_UpdateRowPolicy_FullMethodName                      = "/milvus.proto.milvus.MilvusService/UpdateRowPolicy"
+	MilvusService_SetRLSPrincipalTags_FullMethodName                  = "/milvus.proto.milvus.MilvusService/SetRLSPrincipalTags"
+	MilvusService_GetRLSPrincipalTags_FullMethodName                  = "/milvus.proto.milvus.MilvusService/GetRLSPrincipalTags"
+	MilvusService_ListRLSPrincipals_FullMethodName                    = "/milvus.proto.milvus.MilvusService/ListRLSPrincipals"
+	MilvusService_DeleteRLSPrincipalTags_FullMethodName               = "/milvus.proto.milvus.MilvusService/DeleteRLSPrincipalTags"
 	MilvusService_UpdateReplicateConfiguration_FullMethodName         = "/milvus.proto.milvus.MilvusService/UpdateReplicateConfiguration"
 	MilvusService_GetReplicateConfiguration_FullMethodName            = "/milvus.proto.milvus.MilvusService/GetReplicateConfiguration"
 	MilvusService_GetReplicateInfo_FullMethodName                     = "/milvus.proto.milvus.MilvusService/GetReplicateInfo"
@@ -155,6 +160,7 @@ const (
 	MilvusService_RestoreSnapshot_FullMethodName                      = "/milvus.proto.milvus.MilvusService/RestoreSnapshot"
 	MilvusService_RestoreExternalSnapshot_FullMethodName              = "/milvus.proto.milvus.MilvusService/RestoreExternalSnapshot"
 	MilvusService_ExportSnapshot_FullMethodName                       = "/milvus.proto.milvus.MilvusService/ExportSnapshot"
+	MilvusService_GetExportSnapshotState_FullMethodName               = "/milvus.proto.milvus.MilvusService/GetExportSnapshotState"
 	MilvusService_GetRestoreSnapshotState_FullMethodName              = "/milvus.proto.milvus.MilvusService/GetRestoreSnapshotState"
 	MilvusService_ListRestoreSnapshotJobs_FullMethodName              = "/milvus.proto.milvus.MilvusService/ListRestoreSnapshotJobs"
 	MilvusService_PinSnapshotData_FullMethodName                      = "/milvus.proto.milvus.MilvusService/PinSnapshotData"
@@ -295,7 +301,7 @@ type MilvusServiceClient interface {
 	AddFileResource(ctx context.Context, in *AddFileResourceRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	RemoveFileResource(ctx context.Context, in *RemoveFileResourceRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	ListFileResources(ctx context.Context, in *ListFileResourcesRequest, opts ...grpc.CallOption) (*ListFileResourcesResponse, error)
-	// Row Level Security (RLS) APIs
+	// Row-Level Security (RLS) APIs
 	AddUserTags(ctx context.Context, in *AddUserTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	DeleteUserTags(ctx context.Context, in *DeleteUserTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	GetUserTags(ctx context.Context, in *GetUserTagsRequest, opts ...grpc.CallOption) (*GetUserTagsResponse, error)
@@ -303,6 +309,11 @@ type MilvusServiceClient interface {
 	CreateRowPolicy(ctx context.Context, in *CreateRowPolicyRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	DropRowPolicy(ctx context.Context, in *DropRowPolicyRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	ListRowPolicies(ctx context.Context, in *ListRowPoliciesRequest, opts ...grpc.CallOption) (*ListRowPoliciesResponse, error)
+	UpdateRowPolicy(ctx context.Context, in *UpdateRowPolicyRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
+	SetRLSPrincipalTags(ctx context.Context, in *SetRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
+	GetRLSPrincipalTags(ctx context.Context, in *GetRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*GetRLSPrincipalTagsResponse, error)
+	ListRLSPrincipals(ctx context.Context, in *ListRLSPrincipalsRequest, opts ...grpc.CallOption) (*ListRLSPrincipalsResponse, error)
+	DeleteRLSPrincipalTags(ctx context.Context, in *DeleteRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error)
 	// CDC v2 APIs
 	// UpdateReplicateConfiguration applies a full replacement of the current
 	// replication configuration across Milvus clusters.
@@ -347,6 +358,7 @@ type MilvusServiceClient interface {
 	RestoreSnapshot(ctx context.Context, in *RestoreSnapshotRequest, opts ...grpc.CallOption) (*RestoreSnapshotResponse, error)
 	RestoreExternalSnapshot(ctx context.Context, in *RestoreExternalSnapshotRequest, opts ...grpc.CallOption) (*RestoreExternalSnapshotResponse, error)
 	ExportSnapshot(ctx context.Context, in *ExportSnapshotRequest, opts ...grpc.CallOption) (*ExportSnapshotResponse, error)
+	GetExportSnapshotState(ctx context.Context, in *GetExportSnapshotStateRequest, opts ...grpc.CallOption) (*GetExportSnapshotStateResponse, error)
 	GetRestoreSnapshotState(ctx context.Context, in *GetRestoreSnapshotStateRequest, opts ...grpc.CallOption) (*GetRestoreSnapshotStateResponse, error)
 	ListRestoreSnapshotJobs(ctx context.Context, in *ListRestoreSnapshotJobsRequest, opts ...grpc.CallOption) (*ListRestoreSnapshotJobsResponse, error)
 	PinSnapshotData(ctx context.Context, in *PinSnapshotDataRequest, opts ...grpc.CallOption) (*PinSnapshotDataResponse, error)
@@ -1459,6 +1471,51 @@ func (c *milvusServiceClient) ListRowPolicies(ctx context.Context, in *ListRowPo
 	return out, nil
 }
 
+func (c *milvusServiceClient) UpdateRowPolicy(ctx context.Context, in *UpdateRowPolicyRequest, opts ...grpc.CallOption) (*commonpb.Status, error) {
+	out := new(commonpb.Status)
+	err := c.cc.Invoke(ctx, MilvusService_UpdateRowPolicy_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *milvusServiceClient) SetRLSPrincipalTags(ctx context.Context, in *SetRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error) {
+	out := new(commonpb.Status)
+	err := c.cc.Invoke(ctx, MilvusService_SetRLSPrincipalTags_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *milvusServiceClient) GetRLSPrincipalTags(ctx context.Context, in *GetRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*GetRLSPrincipalTagsResponse, error) {
+	out := new(GetRLSPrincipalTagsResponse)
+	err := c.cc.Invoke(ctx, MilvusService_GetRLSPrincipalTags_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *milvusServiceClient) ListRLSPrincipals(ctx context.Context, in *ListRLSPrincipalsRequest, opts ...grpc.CallOption) (*ListRLSPrincipalsResponse, error) {
+	out := new(ListRLSPrincipalsResponse)
+	err := c.cc.Invoke(ctx, MilvusService_ListRLSPrincipals_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *milvusServiceClient) DeleteRLSPrincipalTags(ctx context.Context, in *DeleteRLSPrincipalTagsRequest, opts ...grpc.CallOption) (*commonpb.Status, error) {
+	out := new(commonpb.Status)
+	err := c.cc.Invoke(ctx, MilvusService_DeleteRLSPrincipalTags_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *milvusServiceClient) UpdateReplicateConfiguration(ctx context.Context, in *UpdateReplicateConfigurationRequest, opts ...grpc.CallOption) (*commonpb.Status, error) {
 	out := new(commonpb.Status)
 	err := c.cc.Invoke(ctx, MilvusService_UpdateReplicateConfiguration_FullMethodName, in, out, opts...)
@@ -1615,6 +1672,15 @@ func (c *milvusServiceClient) RestoreExternalSnapshot(ctx context.Context, in *R
 func (c *milvusServiceClient) ExportSnapshot(ctx context.Context, in *ExportSnapshotRequest, opts ...grpc.CallOption) (*ExportSnapshotResponse, error) {
 	out := new(ExportSnapshotResponse)
 	err := c.cc.Invoke(ctx, MilvusService_ExportSnapshot_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *milvusServiceClient) GetExportSnapshotState(ctx context.Context, in *GetExportSnapshotStateRequest, opts ...grpc.CallOption) (*GetExportSnapshotStateResponse, error) {
+	out := new(GetExportSnapshotStateResponse)
+	err := c.cc.Invoke(ctx, MilvusService_GetExportSnapshotState_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1831,7 +1897,7 @@ type MilvusServiceServer interface {
 	AddFileResource(context.Context, *AddFileResourceRequest) (*commonpb.Status, error)
 	RemoveFileResource(context.Context, *RemoveFileResourceRequest) (*commonpb.Status, error)
 	ListFileResources(context.Context, *ListFileResourcesRequest) (*ListFileResourcesResponse, error)
-	// Row Level Security (RLS) APIs
+	// Row-Level Security (RLS) APIs
 	AddUserTags(context.Context, *AddUserTagsRequest) (*commonpb.Status, error)
 	DeleteUserTags(context.Context, *DeleteUserTagsRequest) (*commonpb.Status, error)
 	GetUserTags(context.Context, *GetUserTagsRequest) (*GetUserTagsResponse, error)
@@ -1839,6 +1905,11 @@ type MilvusServiceServer interface {
 	CreateRowPolicy(context.Context, *CreateRowPolicyRequest) (*commonpb.Status, error)
 	DropRowPolicy(context.Context, *DropRowPolicyRequest) (*commonpb.Status, error)
 	ListRowPolicies(context.Context, *ListRowPoliciesRequest) (*ListRowPoliciesResponse, error)
+	UpdateRowPolicy(context.Context, *UpdateRowPolicyRequest) (*commonpb.Status, error)
+	SetRLSPrincipalTags(context.Context, *SetRLSPrincipalTagsRequest) (*commonpb.Status, error)
+	GetRLSPrincipalTags(context.Context, *GetRLSPrincipalTagsRequest) (*GetRLSPrincipalTagsResponse, error)
+	ListRLSPrincipals(context.Context, *ListRLSPrincipalsRequest) (*ListRLSPrincipalsResponse, error)
+	DeleteRLSPrincipalTags(context.Context, *DeleteRLSPrincipalTagsRequest) (*commonpb.Status, error)
 	// CDC v2 APIs
 	// UpdateReplicateConfiguration applies a full replacement of the current
 	// replication configuration across Milvus clusters.
@@ -1883,6 +1954,7 @@ type MilvusServiceServer interface {
 	RestoreSnapshot(context.Context, *RestoreSnapshotRequest) (*RestoreSnapshotResponse, error)
 	RestoreExternalSnapshot(context.Context, *RestoreExternalSnapshotRequest) (*RestoreExternalSnapshotResponse, error)
 	ExportSnapshot(context.Context, *ExportSnapshotRequest) (*ExportSnapshotResponse, error)
+	GetExportSnapshotState(context.Context, *GetExportSnapshotStateRequest) (*GetExportSnapshotStateResponse, error)
 	GetRestoreSnapshotState(context.Context, *GetRestoreSnapshotStateRequest) (*GetRestoreSnapshotStateResponse, error)
 	ListRestoreSnapshotJobs(context.Context, *ListRestoreSnapshotJobsRequest) (*ListRestoreSnapshotJobsResponse, error)
 	PinSnapshotData(context.Context, *PinSnapshotDataRequest) (*PinSnapshotDataResponse, error)
@@ -2262,6 +2334,21 @@ func (UnimplementedMilvusServiceServer) DropRowPolicy(context.Context, *DropRowP
 func (UnimplementedMilvusServiceServer) ListRowPolicies(context.Context, *ListRowPoliciesRequest) (*ListRowPoliciesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListRowPolicies not implemented")
 }
+func (UnimplementedMilvusServiceServer) UpdateRowPolicy(context.Context, *UpdateRowPolicyRequest) (*commonpb.Status, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateRowPolicy not implemented")
+}
+func (UnimplementedMilvusServiceServer) SetRLSPrincipalTags(context.Context, *SetRLSPrincipalTagsRequest) (*commonpb.Status, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetRLSPrincipalTags not implemented")
+}
+func (UnimplementedMilvusServiceServer) GetRLSPrincipalTags(context.Context, *GetRLSPrincipalTagsRequest) (*GetRLSPrincipalTagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRLSPrincipalTags not implemented")
+}
+func (UnimplementedMilvusServiceServer) ListRLSPrincipals(context.Context, *ListRLSPrincipalsRequest) (*ListRLSPrincipalsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRLSPrincipals not implemented")
+}
+func (UnimplementedMilvusServiceServer) DeleteRLSPrincipalTags(context.Context, *DeleteRLSPrincipalTagsRequest) (*commonpb.Status, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteRLSPrincipalTags not implemented")
+}
 func (UnimplementedMilvusServiceServer) UpdateReplicateConfiguration(context.Context, *UpdateReplicateConfigurationRequest) (*commonpb.Status, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateReplicateConfiguration not implemented")
 }
@@ -2300,6 +2387,9 @@ func (UnimplementedMilvusServiceServer) RestoreExternalSnapshot(context.Context,
 }
 func (UnimplementedMilvusServiceServer) ExportSnapshot(context.Context, *ExportSnapshotRequest) (*ExportSnapshotResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExportSnapshot not implemented")
+}
+func (UnimplementedMilvusServiceServer) GetExportSnapshotState(context.Context, *GetExportSnapshotStateRequest) (*GetExportSnapshotStateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetExportSnapshotState not implemented")
 }
 func (UnimplementedMilvusServiceServer) GetRestoreSnapshotState(context.Context, *GetRestoreSnapshotStateRequest) (*GetRestoreSnapshotStateResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRestoreSnapshotState not implemented")
@@ -4518,6 +4608,96 @@ func _MilvusService_ListRowPolicies_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MilvusService_UpdateRowPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateRowPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).UpdateRowPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_UpdateRowPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).UpdateRowPolicy(ctx, req.(*UpdateRowPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MilvusService_SetRLSPrincipalTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetRLSPrincipalTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).SetRLSPrincipalTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_SetRLSPrincipalTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).SetRLSPrincipalTags(ctx, req.(*SetRLSPrincipalTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MilvusService_GetRLSPrincipalTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRLSPrincipalTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).GetRLSPrincipalTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_GetRLSPrincipalTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).GetRLSPrincipalTags(ctx, req.(*GetRLSPrincipalTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MilvusService_ListRLSPrincipals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRLSPrincipalsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).ListRLSPrincipals(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_ListRLSPrincipals_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).ListRLSPrincipals(ctx, req.(*ListRLSPrincipalsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MilvusService_DeleteRLSPrincipalTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteRLSPrincipalTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).DeleteRLSPrincipalTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_DeleteRLSPrincipalTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).DeleteRLSPrincipalTags(ctx, req.(*DeleteRLSPrincipalTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _MilvusService_UpdateReplicateConfiguration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateReplicateConfigurationRequest)
 	if err := dec(in); err != nil {
@@ -4759,6 +4939,24 @@ func _MilvusService_ExportSnapshot_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MilvusServiceServer).ExportSnapshot(ctx, req.(*ExportSnapshotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MilvusService_GetExportSnapshotState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetExportSnapshotStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MilvusServiceServer).GetExportSnapshotState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MilvusService_GetExportSnapshotState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MilvusServiceServer).GetExportSnapshotState(ctx, req.(*GetExportSnapshotStateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5417,6 +5615,26 @@ var MilvusService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _MilvusService_ListRowPolicies_Handler,
 		},
 		{
+			MethodName: "UpdateRowPolicy",
+			Handler:    _MilvusService_UpdateRowPolicy_Handler,
+		},
+		{
+			MethodName: "SetRLSPrincipalTags",
+			Handler:    _MilvusService_SetRLSPrincipalTags_Handler,
+		},
+		{
+			MethodName: "GetRLSPrincipalTags",
+			Handler:    _MilvusService_GetRLSPrincipalTags_Handler,
+		},
+		{
+			MethodName: "ListRLSPrincipals",
+			Handler:    _MilvusService_ListRLSPrincipals_Handler,
+		},
+		{
+			MethodName: "DeleteRLSPrincipalTags",
+			Handler:    _MilvusService_DeleteRLSPrincipalTags_Handler,
+		},
+		{
 			MethodName: "UpdateReplicateConfiguration",
 			Handler:    _MilvusService_UpdateReplicateConfiguration_Handler,
 		},
@@ -5459,6 +5677,10 @@ var MilvusService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExportSnapshot",
 			Handler:    _MilvusService_ExportSnapshot_Handler,
+		},
+		{
+			MethodName: "GetExportSnapshotState",
+			Handler:    _MilvusService_GetExportSnapshotState_Handler,
 		},
 		{
 			MethodName: "GetRestoreSnapshotState",
